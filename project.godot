@@ -1,0 +1,37 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="WORLD WAR TACTIC 3D Diagnostic"
+config/description="Prototype jouable V1 - diagnostic ecran vert / Safari"
+run/main_scene="res://maps/TestArena.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://autoload/GameManager.gd"
+UnitDatabase="*res://data/UnitDatabase.gd"
+AudioManager="*res://autoload/AudioManager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[layer_names]
+
+3d_physics/layer_1="units"
+3d_physics/layer_2="terrain"
+3d_physics/layer_3="projectiles"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=0
+environment/defaults/default_clear_color=Color(0.45, 0.55, 0.68, 1)

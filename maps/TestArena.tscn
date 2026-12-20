@@ -1,0 +1,176 @@
+[gd_scene load_steps=10 format=3 uid="uid://wwt3d_test_arena"]
+
+[ext_resource type="Script" path="res://maps/TestArena.gd" id="1"]
+[ext_resource type="Script" path="res://systems/SelectionController.gd" id="2"]
+[ext_resource type="Script" path="res://units/UnitBase.gd" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="MatSnow"]
+albedo_color = Color(0.85, 0.88, 0.92, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.55, 0.65, 0.78, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.75, 0.85, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="CameraAttributesPractical" id="CamAttr"]
+
+[sub_resource type="StandardMaterial3D" id="MatRock"]
+albedo_color = Color(0.45, 0.42, 0.38, 1)
+
+[node name="TestArena" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+camera_attributes = SubResource("CamAttr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 10, 25, 10)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("GroundMesh")
+surface_material_override/0 = SubResource("MatSnow")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707, 0.707, 0, -0.707, 0.707, 0, 28, 28)
+fov = 50.0
+current = true
+
+[node name="SelectionController" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="PlayerTank1" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.5, 6)
+script = ExtResource("3")
+unit_type = "tank_medium"
+team = 0
+
+[node name="PlayerTank2" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 9)
+script = ExtResource("3")
+unit_type = "tank_light"
+team = 0
+
+[node name="PlayerTank3" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 10)
+script = ExtResource("3")
+unit_type = "tank_heavy"
+team = 0
+
+[node name="EnemyTank1" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.5, -8)
+script = ExtResource("3")
+unit_type = "tank_medium"
+team = 1
+
+[node name="EnemyTank2" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.5, -5)
+script = ExtResource("3")
+unit_type = "tank_light"
+team = 1
+
+[node name="EnemyTank3" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, -11)
+script = ExtResource("3")
+unit_type = "tank_heavy"
+team = 1
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="StatusLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "WORLD WAR TACTIC 3D"
+
+[node name="HintLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.75, 0.8, 0.85, 1)
+text = "Toucher unité = sélectionner  |  Toucher sol/ennemi = ordonner"
+
+[node name="VictoryPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -80.0
+offset_right = 160.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/VictoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="UI/VictoryPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "VICTOIRE"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="UI/VictoryPanel/VBox"]
+layout_mode = 2
+text = "Rejouer"
+
+[node name="DefeatPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -80.0
+offset_right = 160.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/DefeatPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/DefeatPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "DÉFAITE"
+horizontal_alignment = 1
+
+[node name="RestartBtn" type="Button" parent="UI/DefeatPanel/VBox"]
+layout_mode = 2
+text = "Rejouer"
+
+[connection signal="pressed" from="UI/VictoryPanel/VBox/RestartBtn" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="UI/DefeatPanel/VBox/RestartBtn" to="." method="_on_restart_pressed"]
